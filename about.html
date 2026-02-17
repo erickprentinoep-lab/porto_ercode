@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Ercode Digital</title>
+    <meta name="description"
+        content="Kenali profesional di balik Ercode Digital. Saya adalah web developer terpercaya dengan visi futuristik.">
+
+    <!-- Tailwind CSS (Local) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Syncopate Font for Modern Techno feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Font Awesome -->
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+</head>
+
+<body class="font-sans bg-darker text-white overflow-x-hidden">
+
+    <!-- 3D Background Container -->
+    <div id="canvas-3d" class="fixed inset-0 z-[-1] pointer-events-none opacity-60"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen"
+        class="fixed inset-0 w-full h-full bg-black flex items-center justify-center z-[9999] transition-all duration-500">
+        <div class="w-[300px] text-center">
+            <img src="assets/Logo.png" alt="Ercode Digital" class="h-12 mx-auto mb-6 animate-pulse">
+            <div class="battery-loader mb-4">
+                <div class="battery-level"></div>
+            </div>
+            <div class="flex justify-between items-center px-4">
+                <span
+                    class="text-accent font-display text-[10px] tracking-widest animate-pulse flex items-center gap-2">
+                    <i class="fas fa-bolt text-xs charging-icon"></i> CHARGING
+                </span>
+                <span class="loading-percentage font-mono text-lg font-bold text-white">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-container" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></div>
+    <div
+        class="fixed inset-0 w-full h-full bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] z-0 pointer-events-none">
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed top-5 left-1/2 -translate-x-1/2 w-[90%] max-w-[1000px] z-[1000] bg-darker/70 backdrop-blur-xl border border-white/5 rounded-full px-8 py-3 transition-all duration-300">
+        <div class="flex items-center justify-between w-full">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="assets/Logo.png" alt="ERCODE DIGITAL" class="h-10 transition-transform hover:scale-105">
+                </a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html"
+                    class="relative px-5 py-2 rounded-full font-medium text-xs uppercase tracking-widest transition-all duration-300 text-gray-400 hover:text-white hover:bg-white/5">Home</a>
+                <a href="projects.html"
+                    class="relative px-5 py-2 rounded-full font-medium text-xs uppercase tracking-widest transition-all duration-300 text-gray-400 hover:text-white hover:bg-white/5">Portfolio</a>
+                <a href="about.html"
+                    class="relative px-5 py-2 rounded-full font-medium text-xs uppercase tracking-widest transition-all duration-300 text-accent bg-accent/10 border border-accent/20 shadow-[0_0_15px_rgba(0,245,255,0.3)]">About</a>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="index.html#contact"
+                class="hidden md:block bg-white text-black px-6 py-2 rounded-full font-bold text-sm transition-all duration-300 hover:bg-accent hover:shadow-[0_0_20px_var(--color-accent)] hover:-translate-y-0.5">
+                Let's Talk
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="fixed top-[80px] left-0 w-full bg-darker/95 backdrop-blur-xl border-b border-white/5 p-5 hidden [&.active]:block transition-all duration-300">
+            <a href="index.html"
+                class="block py-3 text-white font-display uppercase tracking-widest border-b border-white/5 hover:text-accent">Home</a>
+            <a href="projects.html"
+                class="block py-3 text-white font-display uppercase tracking-widest border-b border-white/5 hover:text-accent">Portfolio</a>
+            <a href="about.html"
+                class="block py-3 text-white font-display uppercase tracking-widest border-b border-white/5 hover:text-accent">About</a>
+        </div>
+    </nav>
+
+    <!-- Cyberpunk Background Elements -->
+    <div
+        class="absolute inset-0 bg-[linear-gradient(rgba(0,245,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,245,255,0.03)_1px,transparent_1px)] bg-[size:30px_30px] z-[1] pointer-events-none">
+    </div>
+    <div
+        class="absolute w-full h-[2px] bg-accent/30 top-0 left-0 animate-[scan_3s_linear_infinite] shadow-[0_0_10px_var(--color-accent)] z-[2] pointer-events-none">
+    </div>
+
+    <!-- Page Header -->
+    <section class="relative z-10 pt-32 pb-16">
+        <div class="container mx-auto px-6 max-w-6xl text-center">
+            <span class="text-xs tracking-[3px] text-accent uppercase mb-2.5 block fade-in">TENTANG SAYA</span>
+            <h1 class="font-display font-bold text-[52px] leading-[1.2] mb-5 text-white fade-in delay-100 mt-4">
+                DI BALIK <span class="text-accent">LAYAR</span>
+            </h1>
+            <p class="text-gray-400 max-w-2xl mx-auto fade-in delay-200 mt-4 font-sans leading-relaxed text-base">
+                Mengenal lebih dekat kreator yang berdedikasi untuk mewujudkan visi digital Anda
+            </p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="relative z-10 mb-20 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative fade-in">
+                    <div class="absolute inset-0 bg-accent/20 transform translate-x-4 translate-y-4 rounded-lg"></div>
+                    <img src="assets/About.jpeg" alt="Our Story"
+                        class="relative rounded-lg shadow-2xl border border-gray-800 w-full h-auto object-cover">
+
+                    <!-- Decorative Elements -->
+                    <div class="absolute -top-10 -left-10 w-20 h-20 border-t-2 border-l-2 border-accent opacity-50">
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 w-20 h-20 border-b-2 border-r-2 border-accent opacity-50">
+                    </div>
+                </div>
+                <div class="fade-in delay-100">
+                    <span class="text-accent font-mono text-sm tracking-widest mb-2 block">MY STORY</span>
+                    <h2 class="text-3xl font-bold text-white mb-6 font-display">PERJALANAN SAYA</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Berawal dari ketertarikan di dunia teknologi, saya memulai karier sebagai IT Support dan
+                        Networking. Pengalaman ini membuat saya terbiasa menangani instalasi, troubleshooting, serta
+                        memastikan sistem dan jaringan berjalan stabil untuk mendukung operasional bisnis.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Seiring waktu, saya melihat banyak bisnis yang belum memiliki website profesional. Dari sinilah
+                        saya mulai fokus mengembangkan skill di bidang Front-End Development untuk membantu UMKM,
+                        personal brand, dan perusahaan tampil lebih modern, terpercaya, dan siap bersaing di era
+                        digital.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed">
+                        Saat ini, saya menyediakan jasa pembuatan Landing Page, Company Profile, dan Website Portofolio
+                        yang cepat, mobile friendly, dan mudah digunakan. Tujuan saya sederhana, membantu bisnis
+                        berkembang dan mendapatkan lebih banyak peluang melalui website yang efektif dan profesional.
+                    </p>
+
+                    <div class="flex gap-4">
+                        <div class="border-l-2 border-accent pl-4">
+                            <h4 class="text-white font-bold text-xl">2026</h4>
+                            <p class="text-gray-500 text-sm">Founded</p>
+                        </div>
+                        <div class="border-l-2 border-accent pl-4">
+                            <h4 class="text-white font-bold text-xl">20+</h4>
+                            <p class="text-gray-500 text-sm">Projects</p>
+                        </div>
+                        <div class="border-l-2 border-accent pl-4">
+                            <h4 class="text-white font-bold text-xl">10+</h4>
+                            <p class="text-gray-500 text-sm">Clients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 relative z-10">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-accent font-mono text-sm tracking-widest block mb-2">MY VALUES</span>
+                <h2 class="text-3xl font-bold text-white font-display">NILAI UTAMA</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Value 1 -->
+                <div
+                    class="bg-dark/80 border border-white/5 p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-accent hover:shadow-[0_0_30px_rgba(0,245,255,0.1)] group fade-in delay-100">
+                    <div
+                        class="w-16 h-16 mx-auto bg-accent/10 rounded-2xl rotate-45 flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-black transition-all duration-300">
+                        <i class="fas fa-lightbulb text-2xl -rotate-45"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-white mb-4 font-display">INNOVATION</h3>
+                    <p class="text-gray-400 text-center text-sm leading-relaxed">
+                        Selalu berinovasi dengan teknologi dan tren desain terbaru untuk memberikan hasil terbaik.
+                    </p>
+                </div>
+
+                <!-- Value 2 -->
+                <div
+                    class="bg-dark/80 border border-white/5 p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-accent hover:shadow-[0_0_30px_rgba(0,245,255,0.1)] group fade-in delay-200">
+                    <div
+                        class="w-16 h-16 mx-auto bg-accent/10 rounded-2xl rotate-45 flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-black transition-all duration-300">
+                        <i class="fas fa-gem text-2xl -rotate-45"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-white mb-4 font-display">QUALITY</h3>
+                    <p class="text-gray-400 text-center text-sm leading-relaxed">
+                        Komitmen terhadap kualitas kode, performa, dan estetika desain tanpa kompromi.
+                    </p>
+                </div>
+
+                <!-- Value 3 -->
+                <div
+                    class="bg-dark/80 border border-white/5 p-8 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-accent hover:shadow-[0_0_30px_rgba(0,245,255,0.1)] group fade-in delay-300">
+                    <div
+                        class="w-16 h-16 mx-auto bg-accent/10 rounded-2xl rotate-45 flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-black transition-all duration-300">
+                        <i class="fas fa-handshake text-2xl -rotate-45"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-white mb-4 font-display">INTEGRITY</h3>
+                    <p class="text-gray-400 text-center text-sm leading-relaxed">
+                        Menjunjung tinggi kejujuran dan transparansi dalam setiap kerjasama dengan klien.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-black/30 relative z-10">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-accent font-mono text-sm tracking-widest block mb-2">THE CREATOR</span>
+                <h2 class="text-3xl font-bold text-white font-display">PROFIL SAYA</h2>
+            </div>
+            <div class="flex justify-center">
+                <!-- Team 1 -->
+                <div
+                    class="bg-dark/80 border border-white/5 rounded-2xl p-8 text-center transition-all duration-300 hover:-translate-y-2 hover:border-accent group fade-in delay-100 max-w-md w-full">
+                    <div
+                        class="w-40 h-40 mx-auto rounded-full overflow-hidden border-2 border-accent/30 mb-6 group-hover:border-accent transition-colors">
+                        <img src="assets/logo2.png" alt="Erick"
+                            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    </div>
+                    <h3 class="text-2xl font-bold font-display text-white mb-2">Erick</h3>
+                    <p class="text-accent text-sm tracking-widest uppercase mb-4">Front-End Developer</p>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Saya adalah seorang Front-End Developer yang berdedikasi untuk menciptakan pengalaman digital
+                        yang
+                        modern, responsif, dan user-friendly. Dengan fokus pada teknologi terkini seperti React,
+                        Tailwind CSS,
+                        dan JavaScript modern, saya mengubah ide menjadi antarmuka yang intuitif dan estetis.
+                    </p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="https://github.com/erickprentinoep-lab"
+                            class="text-gray-400 hover:text-accent transition-colors"><i
+                                class="fab fa-github text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition-colors"><i
+                                class="fab fa-linkedin text-xl"></i></a>
+                        <a href="https://www.instagram.com/erickesaputra_/"
+                            class="text-gray-400 hover:text-accent transition-colors"><i
+                                class="fab fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 relative z-10 stats-section">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div
+                    class="bg-white/5 border border-white/10 p-6 rounded-xl text-center backdrop-blur-sm hover:bg-white/10 transition-colors fade-in delay-100">
+                    <div class="text-4xl font-bold font-display text-white mb-2 cyber-stat-number" data-target="20">0
+                    </div>
+                    <div class="text-accent text-xs tracking-widest uppercase">PROJECTS COMPLETED</div>
+                </div>
+                <div
+                    class="bg-white/5 border border-white/10 p-6 rounded-xl text-center backdrop-blur-sm hover:bg-white/10 transition-colors fade-in delay-200">
+                    <div class="text-4xl font-bold font-display text-white mb-2 cyber-stat-number" data-target="10">0
+                    </div>
+                    <div class="text-accent text-xs tracking-widest uppercase">HAPPY CLIENTS</div>
+                </div>
+                <div
+                    class="bg-white/5 border border-white/10 p-6 rounded-xl text-center backdrop-blur-sm hover:bg-white/10 transition-colors fade-in delay-300">
+                    <div class="text-4xl font-bold font-display text-white mb-2 cyber-stat-number" data-target="5">0
+                    </div>
+                    <div class="text-accent text-xs tracking-widest uppercase">YEARS EXPERIENCE</div>
+                </div>
+                <div
+                    class="bg-white/5 border border-white/10 p-6 rounded-xl text-center backdrop-blur-sm hover:bg-white/10 transition-colors fade-in delay-[400ms]">
+                    <div class="text-4xl font-bold font-display text-white mb-2 cyber-stat-number" data-target="24">0
+                    </div>
+                    <div class="text-accent text-xs tracking-widest uppercase">HOURS SUPPORT</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 relative z-10 mb-20">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-accent font-mono text-sm tracking-widest block mb-2">TESTIMONIALS</span>
+                <h2 class="text-3xl font-bold text-white font-display">APA KATA <span class="text-accent">KLIEN</span>
+                </h2>
+            </div>
+
+            <div class="relative bg-black/40 border border-gray-800 p-8 rounded-xl backdrop-blur-sm max-w-4xl mx-auto">
+                <div class="testimonials-wrapper text-center">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card active pb-8 hidden [&.active]:block transition-all duration-500">
+                        <div class="text-accent text-3xl mb-6"><i class="fas fa-quote-left"></i></div>
+                        <p class="text-gray-300 mb-8 text-lg leading-relaxed italic">"Ercode Digital sangat profesional
+                            dan responsif. Website company profile kami jadi sangat modern dan traffic meningkat
+                            drastis. Highly recommended!"</p>
+                        <div class="flex flex-col items-center justify-center">
+                            <div class="w-16 h-16 rounded-full border-2 border-accent p-1 mb-4">
+                                <img src="https://i.pravatar.cc/150?img=12" alt="Client"
+                                    class="w-full h-full rounded-full object-cover">
+                            </div>
+                            <h4 class="font-bold text-white font-display text-lg">88 MOTOR</h4>
+                            <p class="text-sm text-accent tracking-widest uppercase">Owner 88 Motor Tarutung</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-[100px] bg-transparent relative overflow-hidden">
+        <div class="container mx-auto px-6 max-w-6xl text-center relative z-10">
+            <h2 class="font-display text-[40px] font-bold mb-5 leading-[1.2] fade-in">
+                READY TO WORK <br>
+                <span class="text-transparent [-webkit-text-stroke:1px_theme(colors.accent)]">WITH ME?</span>
+            </h2>
+            <p class="text-gray-400 text-base max-w-[600px] mx-auto mb-10 fade-in delay-100">
+                Mari diskusikan ide Anda dan biarkan saya mewujudkannya.
+            </p>
+            <div class="mt-10 fade-in delay-200 flex justify-center gap-6">
+                <a href="index.html#contact"
+                    class="relative px-[50px] py-5 bg-transparent border border-accent text-accent font-display font-bold tracking-[4px] cursor-pointer overflow-hidden transition-all duration-300 inline-block hover:bg-accent hover:text-black hover:shadow-[0_0_40px_var(--color-accent)] group">
+                    <span class="relative z-10">CONTACT US</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker border-t border-white/5 relative z-10">
+        <div class="container mx-auto px-6 max-w-6xl py-6">
+            <div class="flex flex-col items-center justify-center text-center">
+                <img src="assets/Logo.png" alt="ERCODE DIGITAL"
+                    class="h-8 mb-3 opacity-80 hover:opacity-100 transition-opacity duration-300">
+                <p class="text-gray-500 text-[10px] tracking-wider uppercase">
+                    &copy; 2026 Ercode Digital. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top"
+        class="fixed bottom-[30px] right-[30px] bg-white text-black w-[50px] h-[50px] rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 z-[999] hover:bg-accent hover:shadow-[0_0_20px_var(--color-accent)] hover:-translate-y-1 [&.visible]:opacity-100 [&.visible]:visible shadow-lg">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ercode Digital - Jasa Pembuatan Website Profesional</title>
+    <meta name="description"
+        content="Ercode Digital - Spesialis pembuatan website Portfolio, Company Profile, dan Landing Page dengan desain modern dan premium.">
+
+    <!-- Tailwind CSS (Local) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Syncopate Font for Modern Techno feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+</head>
+
+<body class="font-sans bg-darker text-white overflow-x-hidden">
+
+    <!-- 3D Background Container -->
+    <div id="canvas-3d" class="fixed inset-0 z-[-1] pointer-events-none opacity-60"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen"
+        class="fixed inset-0 w-full h-full bg-black flex items-center justify-center z-[9999] transition-all duration-500">
+        <div class="w-[300px] text-center">
+            <img src="assets/Logo.png" alt="Ercode Digital" class="h-12 mx-auto mb-6 animate-pulse">
+            <div class="battery-loader mb-4">
+                <div class="battery-level"></div>
+            </div>
+            <div class="flex justify-between items-center px-4">
+                <span
+                    class="text-accent font-display text-[10px] tracking-widest animate-pulse flex items-center gap-2">
+                    <i class="fas fa-bolt text-xs charging-icon"></i> CHARGING
+                </span>
+                <span class="loading-percentage font-mono text-lg font-bold text-white">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-container" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></div>
+    <div
+        class="fixed inset-0 w-full h-full bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] z-0 pointer-events-none">
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed top-5 left-1/2 -translate-x-1/2 w-[90%] max-w-[1000px] z-[1000] bg-darker/85 backdrop-blur-xl border border-white/5 rounded-full px-8 py-3 transition-all duration-300">
+        <div class="flex items-center justify-between w-full">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="assets/Logo.png" alt="ERCODE DIGITAL" class="h-10 transition-transform hover:scale-105">
+                </a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html"
+                    class="relative px-5 py-2 rounded-full font-medium text-xs uppercase tracking-widest transition-all duration-300 text-accent bg-accent/10 border border-accent/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Home</a>
+                <a href="projects.html"
+                    class="relative px-5 py-2 rounded-full font-medium text-xs uppercase tracking-widest transition-all duration-300 text-gray-400 hover:text-white hover:bg-white/5">Portfolio</a>
+                <a href="about.html"
+                    class="relative px-5 py-2 rounded-full font-medium text-xs uppercase tracking-widest transition-all duration-300 text-gray-400 hover:text-white hover:bg-white/5">About</a>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="index.html#contact" class="hidden md:block btn-gradient-small">
+                Let's Talk
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="fixed top-[80px] left-0 w-full bg-darker/95 backdrop-blur-xl border-b border-white/5 p-5 hidden [&.active]:block transition-all duration-300">
+            <a href="index.html"
+                class="block py-3 text-white font-display uppercase tracking-widest border-b border-white/5 hover:text-accent">Home</a>
+            <a href="projects.html"
+                class="block py-3 text-white font-display uppercase tracking-widest border-b border-white/5 hover:text-accent">Portfolio</a>
+            <a href="about.html"
+                class="block py-3 text-white font-display uppercase tracking-widest border-b border-white/5 hover:text-accent">About</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="h-screen relative overflow-hidden flex items-center justify-center px-5">
+        <div class="container mx-auto px-6 h-full flex flex-col justify-center relative z-10">
+
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="fade-in-up">
+                    <span
+                        class="border border-white/10 bg-white/[0.03] px-4 py-2 rounded-full text-[10px] sm:text-xs tracking-[2px] uppercase text-gray-400 inline-block mb-6">
+                        EST. 2026 — DIGITAL CREATIVE AGENCY
+                    </span>
+                </div>
+
+                <h1
+                    class="font-display font-bold text-3xl sm:text-4xl md:text-[52px] leading-tight mb-8 text-white fade-in-up delay-100">
+                    WE BUILD <br class="md:hidden" />
+                    <span class="inline-block text-accent align-bottom text-lg sm:text-3xl md:text-[52px]">
+                        <span
+                            class="inline-block overflow-hidden border-r-[3px] border-accent whitespace-nowrap animate-[typing_4s_steps(20,end)_infinite,blink-caret_0.75s_step-end_infinite] w-0">DIGITAL
+                            EXPERIENCES</span>
+                    </span>
+                    <br class="md:hidden" />
+                    THAT MATTERS
+                </h1>
+
+                <p
+                    class="text-sm sm:text-base text-gray-400 max-w-[600px] mx-auto mb-8 leading-relaxed fade-in-up delay-200 px-4">
+                    Website futuristik, performa tinggi, dan desain elegan yang dirancang untuk menaikkan kredibilitas
+                    dan konversi bisnis Anda.
+                </p>
+
+                <div
+                    class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8 fade-in-up delay-300 w-full px-6">
+                    <a href="#services"
+                        class="w-full sm:w-auto max-w-xs justify-center bg-white text-black px-6 py-4 font-bold uppercase inline-flex items-center transition-all duration-300 hover:bg-accent hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] group text-sm tracking-wider">
+                        Explore Services
+                        <i
+                            class="fas fa-arrow-right ml-2 opacity-70 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="projects.html"
+                        class="w-full sm:w-auto max-w-xs justify-center border border-white/20 text-white px-6 py-4 font-bold uppercase inline-flex items-center transition-all duration-300 hover:border-white hover:bg-white/5 text-sm tracking-wider">
+                        View Our Projects
+                    </a>
+                </div>
+
+                <!-- Scroll Down Indicator -->
+                <div
+                    class="flex flex-col items-center gap-2 mt-[60px] cursor-pointer transition-all duration-300 hover:-translate-y-1 fade-in-up delay-300">
+                    <span
+                        class="text-[11px] font-semibold tracking-[2px] text-white/60 font-display animate-[scrollText_2s_ease-in-out_infinite]">SCROLL</span>
+                    <div
+                        class="w-6 h-9 border-2 border-[rgba(16,185,129,0.4)] rounded-xl flex items-start justify-center pt-1.5 relative">
+                        <i class="fas fa-chevron-down text-accent text-xs animate-bounce"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Elements -->
+            <div class="absolute top-1/4 left-10 w-24 h-24 bg-accent/20 rounded-full blur-[50px] animate-float"></div>
+            <div
+                class="absolute bottom-1/4 right-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-[60px] animate-[float_8s_ease-in-out_infinite]">
+            </div>
+        </div>
+
+        <!-- Marquee Background -->
+        <div
+            class="absolute bottom-[50px] left-0 w-full flex overflow-hidden opacity-5 sm:opacity-10 z-[1] -rotate-2 scale-110 pointer-events-none">
+            <div
+                class="font-display text-[60px] sm:text-[120px] font-black whitespace-nowrap animate-[marquee_20s_linear_infinite] pr-[50px] text-white">
+                CREATIVE • DEVELOPER • DESIGNER • INNOVATION • FUTURE • DIGITAL • ERCODE •
+                CREATIVE • DEVELOPER • DESIGNER • INNOVATION • FUTURE • DIGITAL • ERCODE •
+            </div>
+            <div class="font-display text-[60px] sm:text-[120px] font-black whitespace-nowrap animate-[marquee_20s_linear_infinite] pr-[50px] text-white"
+                aria-hidden="true">
+                CREATIVE • DEVELOPER • DESIGNER • INNOVATION • FUTURE • DIGITAL • ERCODE •
+                CREATIVE • DEVELOPER • DESIGNER • INNOVATION • FUTURE • DIGITAL • ERCODE •
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-[100px] bg-transparent relative overflow-hidden">
+        <div class="container mx-auto px-6 max-w-6xl relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 fade-in">
+                <div>
+                    <span class="text-xs tracking-[3px] text-accent uppercase mb-2.5 block">OUR EXPERTISE</span>
+                    <h2 class="font-display text-[40px] mb-0">
+                        Digital Solutions That <span class="text-accent">Drive Results</span>
+                    </h2>
+                </div>
+                <p class="text-gray-400 md:text-right max-w-md">
+                    Fokus pada solusi digital yang bukan hanya terlihat bagus, tapi juga bekerja maksimal untuk bisnis
+                    anda.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div
+                    class="bg-white/[0.02] border border-white/5 p-10 transition-all duration-300 relative overflow-hidden cursor-pointer hover:bg-white/5 hover:border-accent group fade-in delay-100">
+                    <div
+                        class="text-[32px] text-white mb-6 bg-white/10 w-[60px] h-[60px] rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-accent group-hover:text-black group-hover:[transform:rotateY(180deg)]">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-display text-xl mb-4 font-bold">Landing Page</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Halaman promosi yang dirancang khusus untuk meningkatkan penjualan, leads, dan konversi.
+                        Desain modern, cepat diakses, dan langsung mengarahkan pengunjung untuk mengambil tindakan.
+                    </p>
+                    <ul class="list-none border-t border-white/10 pt-5 space-y-2">
+                        <li
+                            class="text-[13px] text-gray-300 relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent">
+                            Conversion Focused Design</li>
+                        <li
+                            class="text-[13px] text-gray-300 relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent">
+                            Fast Loading & Mobile Friendly</li>
+                        <li
+                            class="text-[13px] text-gray-300 relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent">
+                            Siap untuk Ads Campaign</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div
+                    class="bg-white/[0.02] border border-white/5 p-10 transition-all duration-300 relative overflow-hidden cursor-pointer hover:bg-white/5 hover:border-accent group fade-in delay-200 active">
+                    <div
+                        class="text-[32px] text-white mb-6 bg-white/10 w-[60px] h-[60px] rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-accent group-hover:text-black group-hover:[transform:rotateY(180deg)]">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="font-display text-xl mb-4 font-bold">Company Profile</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Bangun citra profesional perusahaan Anda dengan website yang elegan dan terpercaya.
+                        Tampilkan visi, layanan, dan keunggulan bisnis secara meyakinkan.
+                    </p>
+                    <ul class="list-none border-t border-white/10 pt-5 space-y-2">
+                        <li
+                            class="text-[13px] text-gray-300 relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent">
+                            Strong Brand Identity</li>
+                        <li
+                            class="text-[13px] text-gray-300 relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent">
+                            Corporate & Elegant Design</li>
+                        <li
+                            class="text-[13px] text-gray-300 relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent">
+                            SEO Friendly Structure</li>
+                    </ul>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div
+                    class="bg-white/[0.02] border border-white/5 p-10 transition-all duration-300 relative overflow-hidden cursor-pointer hover:bg-white/5 hover:border-accent group fade-in delay-300">
+                    <div
+                        class="text-[32px] text-white mb-6 bg-white/10 w-[60px] h-[60px] rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-accent group-hover:text-black group-hover:[transform:rotateY(180deg)]">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 class="font-display text-xl mb-4 font-bold">Portfolio Website</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Website personal atau agency untuk menampilkan karya terbaik Anda secara profesional.
+                        Cocok untuk freelancer, kreator, dan profesional yang ingin tampil lebih kredibel.
+                    </p>
+                    <ul class="list-none border-t border-white/10 pt-5 space-y-2">
+                        <li
+                            class="text-[13px] text-gray-300 relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent">
+                            Interactive & Modern Design</li>
+                        <li
+                            class="text-[13px] text-gray-300 relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent">
+                            Project Showcase</li>
+                        <li
+                            class="text-[13px] text-gray-300 relative pl-5 before:content-['→'] before:absolute before:left-0 before:text-accent">
+                            Powerful Personal Branding</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-20 overflow-hidden relative z-10">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 fade-in hover:translate-x-2 transition-transform duration-500">
+                    <span class="text-accent font-mono text-sm tracking-widest mb-2 block">WHY CHOOSE US??</span>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 font-display leading-tight">
+                        Building Your <br>
+                        <span class="text-transparent [-webkit-text-stroke:1px_theme(colors.accent)]">Digital
+                            Presence</span> <br>
+                        Step by Step
+                    </h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-lg">
+                        Saya adalah web developer yang terus berkembang dan berkomitmen untuk membantu bisnis Anda
+                        tampil secara profesional di dunia digital.
+                        Walaupun masih di tahap awal perjalanan, saya fokus pada kualitas, detail, dan hasil terbaik
+                        untuk setiap project.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 group">
+                            <div
+                                class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:border-accent transition-colors">
+                                <i class="fas fa-rocket text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-xl mb-1 group-hover:text-accent transition-colors">
+                                    Fast & Clean Development</h4>
+                                <p class="text-gray-500 text-sm">Code yang rapi, ringan, dan fokus ke performance.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 group">
+                            <div
+                                class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:border-accent transition-colors">
+                                <i class="fas fa-shield-alt text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-xl mb-1 group-hover:text-accent transition-colors">
+                                    Secure & Reliable</h4>
+                                <p class="text-gray-500 text-sm">Mengutamakan keamanan dasar website dan struktur yang
+                                    stabil.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 group">
+                            <div
+                                class="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:border-accent transition-colors">
+                                <i class="fas fa-paint-brush text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-xl mb-1 group-hover:text-accent transition-colors">
+                                    Modern UI Design</h4>
+                                <p class="text-gray-500 text-sm">Desain simple, clean, dan user-friendly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Robot Image -->
+                <div class="w-full lg:w-1/2 relative fade-in delay-200">
+                    <div class="relative max-w-sm mx-auto">
+                        <div
+                            class="relative z-10 rounded-2xl overflow-hidden border border-accent/30 shadow-2xl shadow-accent/20">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker/80 to-transparent z-10"></div>
+                            <!-- Using Unsplash image as fallback since generation failed -->
+                            <img src="assets/robot.png" alt="Cyberpunk Robot"
+                                class="w-full h-auto object-cover transform hover:scale-110 transition-transform duration-700">
+                        </div>
+
+                        <!-- Decorative Elements behind image -->
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-accent/20 rounded-full blur-3xl -z-10">
+                        </div>
+                        <div
+                            class="absolute -bottom-10 -left-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl -z-10">
+                        </div>
+
+                        <!-- Floating Data Card -->
+                        <div
+                            class="absolute -bottom-6 -left-6 bg-darker/90 backdrop-blur-md border border-accent/30 p-4 rounded-lg z-20 shadow-lg animate-float">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                                <span class="text-accent font-mono text-xs">SYSTEM READY</span>
+                            </div>
+                            <div class="mt-2 text-white font-bold text-2xl font-display">99.9%</div>
+                            <div class="text-gray-500 text-xs text-right">UPTIME</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-[100px] bg-transparent relative overflow-hidden">
+        <div class="container mx-auto px-6 max-w-6xl text-center relative z-10">
+            <h2 class="font-display text-[40px] font-bold mb-5 leading-[1.2] fade-in">
+                READY TO START THE <br>
+                <span class="text-transparent [-webkit-text-stroke:1px_theme(colors.accent)]">DIGITAL JOURNEY?</span>
+            </h2>
+            <p class="text-gray-400 text-base max-w-[600px] mx-auto mb-10 fade-in delay-100">
+                Mari diskusikan visi Anda. Konsultasi gratis untuk menentukan strategi website terbaik.
+            </p>
+            <div class="mt-10 fade-in delay-200">
+                <a href="#contact"
+                    class="relative px-[50px] py-5 bg-transparent border border-accent text-accent font-display font-bold tracking-[4px] cursor-pointer overflow-hidden transition-all duration-300 inline-block hover:bg-accent hover:text-black hover:shadow-[0_0_40px_var(--color-accent)] group">
+                    <span class="relative z-10">START PROJECT</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section - Cyberpunk -->
+    <section id="contact" class="relative py-[100px] bg-transparent overflow-hidden">
+        <div
+            class="absolute inset-0 w-full h-full bg-[linear-gradient(rgba(16,185,129,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.03)_1px,transparent_1px)] bg-[size:30px_30px] z-[1] pointer-events-none">
+        </div>
+        <div
+            class="absolute w-full h-[2px] bg-accent/30 top-0 left-0 animate-[scan_3s_linear_infinite] shadow-[0_0_10px_var(--color-accent)] z-[2] pointer-events-none">
+        </div>
+
+        <div class="container mx-auto px-6 max-w-6xl relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-16 fade-in">
+                <span class="text-xs tracking-[3px] text-accent uppercase mb-2.5 block">INITIATE CONNECTION</span>
+                <h2 class="font-display text-[40px] mb-0 mt-4">
+                    Let's Build <span class="text-accent">The Future</span>
+                </h2>
+                <p class="text-gray-500 mt-4 max-w-xl mx-auto">
+                    Ready to transform your digital presence? Connect with us through your preferred channel.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- WhatsApp Card -->
+                <a href="https://wa.me/6287745734702" target="_blank"
+                    class="relative bg-dark/80 border border-accent/10 p-[30px] block transition-all duration-300 overflow-hidden hover:border-accent/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:-translate-y-1 group rounded-xl">
+                    <div
+                        class="absolute w-2.5 h-2.5 border-t border-l border-accent top-0 left-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-tl-xl">
+                    </div>
+                    <div
+                        class="absolute w-2.5 h-2.5 border-b border-r border-accent bottom-0 right-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-br-xl">
+                    </div>
+
+                    <div class="flex flex-col items-center text-center relative z-10">
+                        <div class="w-[60px] h-[60px] relative flex items-center justify-center mb-4">
+                            <div
+                                class="absolute inset-0 bg-accent/5 rounded-full transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110">
+                            </div>
+                            <i
+                                class="fab fa-whatsapp text-3xl relative z-10 text-white group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <div
+                            class="text-[10px] tracking-[2px] text-gray-500 mb-2 group-hover:text-accent transition-colors">
+                            WHATSAPP</div>
+                        <div
+                            class="text-white text-lg font-bold font-display group-hover:shadow-[0_0_10px_rgba(16,185,129,0.3)] transition-all">
+                            Chat Now</div>
+                    </div>
+                </a>
+
+                <!-- Instagram Card -->
+                <a href="https://www.instagram.com/ercodedigital/" target="_blank"
+                    class="relative bg-dark/80 border border-accent/10 p-[30px] block transition-all duration-300 overflow-hidden hover:border-accent/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:-translate-y-1 group rounded-xl">
+                    <div
+                        class="absolute w-2.5 h-2.5 border-t border-l border-accent top-0 left-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-tl-xl">
+                    </div>
+                    <div
+                        class="absolute w-2.5 h-2.5 border-b border-r border-accent bottom-0 right-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-br-xl">
+                    </div>
+
+                    <div class="flex flex-col items-center text-center relative z-10">
+                        <div class="w-[60px] h-[60px] relative flex items-center justify-center mb-4">
+                            <div
+                                class="absolute inset-0 bg-accent/5 rounded-full transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110">
+                            </div>
+                            <i
+                                class="fab fa-instagram text-3xl relative z-10 text-white group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <div
+                            class="text-[10px] tracking-[2px] text-gray-500 mb-2 group-hover:text-accent transition-colors">
+                            INSTAGRAM</div>
+                        <div
+                            class="text-white text-lg font-bold font-display group-hover:shadow-[0_0_10px_rgba(16,185,129,0.3)] transition-all">
+                            @ercodedigital</div>
+                    </div>
+                </a>
+
+                <!-- TikTok Card -->
+                <a href="https://www.tiktok.com/@ercodedigital" target="_blank"
+                    class="relative bg-dark/80 border border-accent/10 p-[30px] block transition-all duration-300 overflow-hidden hover:border-accent/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:-translate-y-1 group rounded-xl">
+                    <div
+                        class="absolute w-2.5 h-2.5 border-t border-l border-accent top-0 left-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-tl-xl">
+                    </div>
+                    <div
+                        class="absolute w-2.5 h-2.5 border-b border-r border-accent bottom-0 right-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-br-xl">
+                    </div>
+
+                    <div class="flex flex-col items-center text-center relative z-10">
+                        <div class="w-[60px] h-[60px] relative flex items-center justify-center mb-4">
+                            <div
+                                class="absolute inset-0 bg-accent/5 rounded-full transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110">
+                            </div>
+                            <i
+                                class="fab fa-tiktok text-3xl relative z-10 text-white group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <div
+                            class="text-[10px] tracking-[2px] text-gray-500 mb-2 group-hover:text-accent transition-colors">
+                            TIKTOK</div>
+                        <div
+                            class="text-white text-lg font-bold font-display group-hover:shadow-[0_0_10px_rgba(16,185,129,0.3)] transition-all">
+                            @ercodedigital</div>
+                    </div>
+                </a>
+
+                <!-- GitHub Card -->
+                <a href="https://github.com/erickprentinoep-lab" target="_blank"
+                    class="relative bg-dark/80 border border-accent/10 p-[30px] block transition-all duration-300 overflow-hidden hover:border-accent/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:-translate-y-1 group rounded-xl md:col-span-2 lg:col-span-1">
+                    <div
+                        class="absolute w-2.5 h-2.5 border-t border-l border-accent top-0 left-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-tl-xl">
+                    </div>
+                    <div
+                        class="absolute w-2.5 h-2.5 border-b border-r border-accent bottom-0 right-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-br-xl">
+                    </div>
+
+                    <div class="flex flex-col items-center text-center relative z-10">
+                        <div class="w-[60px] h-[60px] relative flex items-center justify-center mb-4">
+                            <div
+                                class="absolute inset-0 bg-accent/5 rounded-full transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110">
+                            </div>
+                            <i
+                                class="fab fa-github text-3xl relative z-10 text-white group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <div
+                            class="text-[10px] tracking-[2px] text-gray-500 mb-2 group-hover:text-accent transition-colors">
+                            GITHUB</div>
+                        <div
+                            class="text-white text-lg font-bold font-display group-hover:shadow-[0_0_10px_rgba(16,185,129,0.3)] transition-all">
+                            erickprentinoep-lab</div>
+                    </div>
+                </a>
+
+                <!-- Email Card -->
+                <a href="erickprentinoep@gmail.com"
+                    class="relative bg-dark/80 border border-accent/10 p-[30px] block transition-all duration-300 overflow-hidden hover:border-accent/50 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)] hover:-translate-y-1 group rounded-xl md:col-span-2 lg:col-span-2">
+                    <div
+                        class="absolute w-2.5 h-2.5 border-t border-l border-accent top-0 left-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-tl-xl">
+                    </div>
+                    <div
+                        class="absolute w-2.5 h-2.5 border-b border-r border-accent bottom-0 right-0 transition-all duration-300 group-hover:w-full group-hover:h-full group-hover:opacity-100 opacity-50 rounded-br-xl">
+                    </div>
+
+                    <div
+                        class="flex flex-col md:flex-row items-center justify-center md:gap-8 text-center md:text-left relative z-10 h-full">
+                        <div class="w-[60px] h-[60px] relative flex items-center justify-center mb-4 md:mb-0">
+                            <div
+                                class="absolute inset-0 bg-accent/5 rounded-full transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110">
+                            </div>
+                            <i
+                                class="fas fa-envelope text-3xl relative z-10 text-white group-hover:text-accent transition-colors"></i>
+                        </div>
+                        <div>
+                            <div
+                                class="text-[10px] tracking-[2px] text-gray-500 mb-2 group-hover:text-accent transition-colors">
+                                SEND US AN EMAIL</div>
+                            <div
+                                class="text-white text-xl md:text-2xl font-bold font-display group-hover:shadow-[0_0_10px_rgba(16,185,129,0.3)] transition-all">
+                                erickprentinoep@gmail.com</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker border-t border-white/5 relative z-10">
+        <div class="container mx-auto px-6 max-w-6xl py-6">
+            <div class="flex flex-col items-center justify-center text-center">
+                <img src="assets/Logo.png" alt="ERCODE DIGITAL"
+                    class="h-8 mb-3 opacity-80 hover:opacity-100 transition-opacity duration-300">
+                <p class="text-gray-500 text-[10px] tracking-wider uppercase">
+                    &copy; 2026 Ercode Digital. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top"
+        class="fixed bottom-[30px] right-[30px] bg-white text-black w-[50px] h-[50px] rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 z-[999] hover:bg-accent hover:shadow-[0_0_20px_var(--color-accent)] hover:-translate-y-1 [&.visible]:opacity-100 [&.visible]:visible shadow-lg">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>

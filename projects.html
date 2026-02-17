@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Portfolio - Ercode Digital</title>
+    <meta name="description"
+        content="Lihat portfolio dan project terbaik dari Ercode Digital. Website modern dan berkualitas untuk berbagai industri.">
+
+    <!-- Tailwind CSS (Local) -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Syncopate Font for Modern Techno feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Font Awesome -->
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+</head>
+
+<body class="font-sans bg-darker text-white overflow-x-hidden">
+
+    <!-- 3D Background Container -->
+    <div id="canvas-3d" class="fixed inset-0 z-[-1] pointer-events-none opacity-60"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen"
+        class="fixed inset-0 w-full h-full bg-black flex items-center justify-center z-[9999] transition-all duration-500">
+        <div class="w-[300px] text-center">
+            <img src="assets/Logo.png" alt="Ercode Digital" class="h-12 mx-auto mb-6 animate-pulse">
+            <div class="battery-loader mb-4">
+                <div class="battery-level"></div>
+            </div>
+            <div class="flex justify-between items-center px-4">
+                <span
+                    class="text-accent font-display text-[10px] tracking-widest animate-pulse flex items-center gap-2">
+                    <i class="fas fa-bolt text-xs charging-icon"></i> CHARGING
+                </span>
+                <span class="loading-percentage font-mono text-lg font-bold text-white">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-container" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></div>
+    <div
+        class="fixed inset-0 w-full h-full bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px] z-0 pointer-events-none">
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed top-5 left-1/2 -translate-x-1/2 w-[90%] max-w-[1000px] z-[1000] bg-darker/70 backdrop-blur-xl border border-white/5 rounded-full px-8 py-3 transition-all duration-300">
+        <div class="flex items-center justify-between w-full">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="assets/Logo.png" alt="ERCODE DIGITAL" class="h-10 transition-transform hover:scale-105">
+                </a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="index.html"
+                    class="relative px-5 py-2 rounded-full font-medium text-xs uppercase tracking-widest transition-all duration-300 text-gray-400 hover:text-white hover:bg-white/5">Home</a>
+                <a href="projects.html"
+                    class="relative px-5 py-2 rounded-full font-medium text-xs uppercase tracking-widest transition-all duration-300 text-accent bg-accent/10 border border-accent/20 shadow-[0_0_15px_rgba(16,185,129,0.3)]">Portfolio</a>
+                <a href="about.html"
+                    class="relative px-5 py-2 rounded-full font-medium text-xs uppercase tracking-widest transition-all duration-300 text-gray-400 hover:text-white hover:bg-white/5">About</a>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="index.html#contact"
+                class="hidden md:block bg-white text-black px-6 py-2 rounded-full font-bold text-sm transition-all duration-300 hover:bg-accent hover:shadow-[0_0_20px_var(--color-accent)] hover:-translate-y-0.5">
+                Let's Talk
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="fixed top-[80px] left-0 w-full bg-darker/95 backdrop-blur-xl border-b border-white/5 p-5 hidden [&.active]:block transition-all duration-300">
+            <a href="index.html"
+                class="block py-3 text-white font-display uppercase tracking-widest border-b border-white/5 hover:text-accent">Home</a>
+            <a href="projects.html"
+                class="block py-3 text-white font-display uppercase tracking-widest border-b border-white/5 hover:text-accent">Portfolio</a>
+            <a href="about.html"
+                class="block py-3 text-white font-display uppercase tracking-widest border-b border-white/5 hover:text-accent">About</a>
+        </div>
+    </nav>
+
+    <!-- Cyberpunk Background Elements -->
+    <div
+        class="absolute inset-0 bg-[linear-gradient(rgba(16,185,129,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.03)_1px,transparent_1px)] bg-[size:30px_30px] z-[1] pointer-events-none">
+    </div>
+    <div
+        class="absolute w-full h-[2px] bg-accent/30 top-0 left-0 animate-[scan_3s_linear_infinite] shadow-[0_0_10px_var(--color-accent)] z-[2] pointer-events-none">
+    </div>
+
+    <!-- Page Header -->
+    <section class="relative z-10 pt-32 pb-16">
+        <div class="container mx-auto px-6 max-w-6xl text-center">
+            <span class="text-xs tracking-[3px] text-accent uppercase mb-2.5 block fade-in">PORTFOLIO PROJECT</span>
+            <h1 class="font-display font-bold text-[52px] leading-[1.2] mb-5 text-white fade-in delay-100 mt-4">
+                Solusi Digital<span class="text-accent"> Digital</span> Yang Siap Dipakai
+            </h1>
+            <p class="text-gray-400 max-w-2xl mx-auto fade-in delay-200 mt-4 font-sans leading-relaxed text-base">
+                Website modren, optimal, dan sesuai kebutuhan bisnis Anda
+            </p>
+        </div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <section class="relative z-10">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="flex justify-center flex-wrap gap-5 mb-16 fade-in">
+                <button
+                    class="cyber-tab bg-white/5 border border-white/10 text-gray-400 px-8 py-3 rounded-full font-semibold tracking-wider cursor-pointer transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_20px_var(--color-accent)] [&.active]:bg-accent [&.active]:text-black [&.active]:shadow-[0_0_20px_var(--color-accent)] active"
+                    data-filter="all">
+                    ALL PROJECTS
+                </button>
+                <button
+                    class="cyber-tab bg-white/5 border border-white/10 text-gray-400 px-8 py-3 rounded-full font-semibold tracking-wider cursor-pointer transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_20px_var(--color-accent)] [&.active]:bg-accent [&.active]:text-black [&.active]:shadow-[0_0_20px_var(--color-accent)]"
+                    data-filter="company">
+                    COMPANY PROFILE
+                </button>
+                <button
+                    class="cyber-tab bg-white/5 border border-white/10 text-gray-400 px-8 py-3 rounded-full font-semibold tracking-wider cursor-pointer transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_20px_var(--color-accent)] [&.active]:bg-accent [&.active]:text-black [&.active]:shadow-[0_0_20px_var(--color-accent)]"
+                    data-filter="invitation">
+                    INVITATION
+                </button>
+                <button
+                    class="cyber-tab bg-white/5 border border-white/10 text-gray-400 px-8 py-3 rounded-full font-semibold tracking-wider cursor-pointer transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_20px_var(--color-accent)] [&.active]:bg-accent [&.active]:text-black [&.active]:shadow-[0_0_20px_var(--color-accent)]"
+                    data-filter="landing">
+                    LANDING PAGE
+                </button>
+                <button
+                    class="cyber-tab bg-white/5 border border-white/10 text-gray-400 px-8 py-3 rounded-full font-semibold tracking-wider cursor-pointer transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_20px_var(--color-accent)] [&.active]:bg-accent [&.active]:text-black [&.active]:shadow-[0_0_20px_var(--color-accent)]"
+                    data-filter="porto">
+                    PORTOFOLIO
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="relative z-10 mb-20 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="cyber-project-card bg-dark/80 border border-white/5 rounded-2xl overflow-hidden relative transition-all duration-500 hover:-translate-y-2 hover:border-accent hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] group fade-in"
+                    data-category="invitation">
+                    <div class="carousel-container relative overflow-hidden h-[250px] group" data-current-index="0">
+                        <!-- Image 1 -->
+                        <img src="assets/photo1.jpg" alt="PT. Tech Innovate 1"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100 z-10">
+
+                        <!-- Image 2 -->
+                        <img src="assets/photo2.jpg" alt="PT. Tech Innovate 2"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Image 3 -->
+                        <img src="assets/photo3.jpg" alt="PT. Tech Innovate 3"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Overlay/View Detail (Only visible when hovering the card, but not interfering with controls if possible) -->
+                        <div
+                            class="absolute inset-0 bg-darker/30 flex items-center justify-center opacity-0 transition-opacity duration-400 group-hover:opacity-100 z-20 pointer-events-none">
+                            <!-- Content removed to focus on carousel interaction, or can be kept if desired. 
+                                 For now, removing the big "Click to Change" overlay to let controls shine. -->
+                        </div>
+
+                        <!-- Prev Button -->
+                        <button
+                            class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[-10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <!-- Next Button -->
+                        <button
+                            class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+
+                        <!-- Dots -->
+                        <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+                            <!-- Dots will be generated by JS -->
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap mb-4">
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">INVITATION</span>
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">RESPONSIVE</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3 text-white">WEBSITE WEDDING INVITATION</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            A modern digital wedding invitation that’s elegant, interactive, and easy to share. Designed
+                            to look great on any device, your special day can be accessed anytime, anywhere.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-gray-500 font-mono">
+                            <span>2026</span>
+                            <span>4 DAYS</span>
+                        </div>
+                        <a href="https://erickprentinoep-lab.github.io/Undangan-Nikah/" target="_blank"
+                            class="inline-block mt-4 bg-transparent border border-accent text-accent px-6 py-2 rounded-full font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_15px_var(--color-accent)]">
+                            Visit Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="cyber-project-card bg-dark/80 border border-white/5 rounded-2xl overflow-hidden relative transition-all duration-500 hover:-translate-y-2 hover:border-accent hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] group fade-in delay-100"
+                    data-category="porto">
+                    <div class="carousel-container relative overflow-hidden h-[250px] group" data-current-index="0">
+                        <!-- Image 1 -->
+                        <img src="assets/demar1.png" alt="demar1 1"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100 z-10">
+
+                        <!-- Image 2 -->
+                        <img src="assets/demar2.png" alt="demar2 2"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Image 3 -->
+                        <img src="assets/demar3.png" alt="demar3 3"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Prev Button -->
+                        <button
+                            class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[-10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <!-- Next Button -->
+                        <button
+                            class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+
+                        <!-- Dots -->
+                        <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+                            <!-- Dots will be generated by JS -->
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap mb-4">
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">PORTFOLIO</span>
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">BRANDING</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3 text-white">Portofolio & Branding VJ</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            A clean, modern digital portfolio designed to showcase your work and strengthen your
+                            personal or business brand. Built to make a strong first impression and highlight your
+                            creativity across all devices.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-gray-500 font-mono">
+                            <span>2026</span>
+                            <span>1 WEEKS</span>
+                        </div>
+                        <a href="https://dmotiondemar.my.id/" target="_blank"
+                            class="inline-block mt-4 bg-transparent border border-accent text-accent px-6 py-2 rounded-full font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_15px_var(--color-accent)]">
+                            Visit Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="cyber-project-card bg-dark/80 border border-white/5 rounded-2xl overflow-hidden relative transition-all duration-500 hover:-translate-y-2 hover:border-accent hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] group fade-in delay-200"
+                    data-category="company">
+                    <div class="carousel-container relative overflow-hidden h-[250px] group" data-current-index="0">
+                        <!-- Image 1 -->
+                        <img src="assets/raeye1.png" alt="raeye1"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100 z-10">
+
+                        <!-- Image 2 -->
+                        <img src="assets/raeye2.png" alt="raeye2"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Image 3 -->
+                        <img src="assets/raeye3.png" alt="raeye3"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Prev Button -->
+                        <button
+                            class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[-10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <!-- Next Button -->
+                        <button
+                            class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+
+                        <!-- Dots -->
+                        <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+                            <!-- Dots will be generated by JS -->
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap mb-4">
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">COMPANY
+                                PROFILE</span>
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">CONVERSION</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3 text-white">Startup F&B</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            A deliciously designed landing page tailored for food & beverage businesses to attract
+                            customers and showcase their menu. Perfect for restaurants, cafés, food trucks, and catering
+                            services aiming to boost orders and bookings online.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-gray-500 font-mono">
+                            <span>2026</span>
+                            <span>1 WEEKS</span>
+                        </div>
+                        <a href="https://erickprentinoep-lab.github.io/Raeye/" target="_blank"
+                            class="inline-block mt-4 bg-transparent border border-accent text-accent px-6 py-2 rounded-full font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_15px_var(--color-accent)]">
+                            Visit Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+
+                <!-- Project 4 -->
+                <div class="cyber-project-card bg-dark/80 border border-white/5 rounded-2xl overflow-hidden relative transition-all duration-500 hover:-translate-y-2 hover:border-accent hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] group fade-in delay-200"
+                    data-category="company">
+                    <div class="carousel-container relative overflow-hidden h-[250px] group" data-current-index="0">
+                        <!-- Image 1 -->
+                        <img src="assets/881.png" alt="881"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100 z-10">
+
+                        <!-- Image 2 -->
+                        <img src="assets/882.png" alt="882"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Image 3 -->
+                        <img src="assets/883.png" alt="883"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Prev Button -->
+                        <button
+                            class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[-10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <!-- Next Button -->
+                        <button
+                            class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+
+                        <!-- Dots -->
+                        <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+                            <!-- Dots will be generated by JS -->
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap mb-4">
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">COMPANY
+                                PROFILE</span>
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">CONVERSION</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3 text-white">LANDING PAGE OTOMOTIF</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            A professional landing page designed to promote your business clearly and effectively. Built
+                            to help customers understand your services, trust your brand, and contact you.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-gray-500 font-mono">
+                            <span>2026</span>
+                            <span>1 WEEKS</span>
+                        </div>
+                        <a href="https://erickprentinoep-lab.github.io/88-Motor/" target="_blank"
+                            class="inline-block mt-4 bg-transparent border border-accent text-accent px-6 py-2 rounded-full font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_15px_var(--color-accent)]">
+                            Visit Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="cyber-project-card bg-dark/80 border border-white/5 rounded-2xl overflow-hidden relative
+                transition-all duration-500 hover:-translate-y-2 hover:border-accent
+                hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] group fade-in delay-200" data-category="porto">
+                    <div class="carousel-container relative overflow-hidden h-[250px] group" data-current-index="0">
+                        <!-- Image 1 -->
+                        <img src="assets/deby1.png" alt="deby1"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100 z-10">
+
+                        <!-- Image 2 -->
+                        <img src="assets/deby2.png" alt="deby2"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Image 3 -->
+                        <img src="assets/deby3.png" alt="deby3"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Prev Button -->
+                        <button
+                            class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[-10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <!-- Next Button -->
+                        <button
+                            class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+
+                        <!-- Dots -->
+                        <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+                            <!-- Dots will be generated by JS -->
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap mb-4">
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">PORTOFOLIO</span>
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">RESPONSIVE</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3 text-white">DJ Portofolio & assets</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            A modern digital portfolio built to showcase your DJ identity, music, and creative assets in
+                            one place. Designed to help DJs stand out, get booked, and share their work easily.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-gray-500 font-mono">
+                            <span>2026</span>
+                            <span>1 WEEKS</span>
+                        </div>
+                        <a href="https://erickprentinoep-lab.github.io/DJ-Deby-Kennedy/" target="_blank"
+                            class="inline-block mt-4 bg-transparent border border-accent text-accent px-6 py-2 rounded-full font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_15px_var(--color-accent)]">
+                            Visit Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Project 6 -->
+                <div class="cyber-project-card bg-dark/80 border border-white/5 rounded-2xl overflow-hidden relative
+                transition-all duration-500 hover:-translate-y-2 hover:border-accent
+                hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] group fade-in delay-200" data-category="landing">
+                    <div class="carousel-container relative overflow-hidden h-[250px] group" data-current-index="0">
+                        <!-- Image 1 -->
+                        <img src="assets/undanganyuk1.png" alt="undanganyuk1"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100 z-10">
+
+                        <!-- Image 2 -->
+                        <img src="assets/undanganyuk2.png" alt="undanganyuk2"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Image 3 -->
+                        <img src="assets/undanganyuk3.png" alt="undanganyuk3"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Prev Button -->
+                        <button
+                            class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[-10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <!-- Next Button -->
+                        <button
+                            class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+
+                        <!-- Dots -->
+                        <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+                            <!-- Dots will be generated by JS -->
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap mb-4">
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">LANDING
+                                PAGE</span>
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">CONVERSION</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3 text-white">LANDING PAGE CATALOG</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            A high-converting landing page designed to sell your services, products, or digital
+                            solutions. Built to grab attention, build trust, and turn visitors into customers.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-gray-500 font-mono">
+                            <span>2026</span>
+                            <span>1 WEEKS</span>
+                        </div>
+                        <a href="https://undanganyuk.vercel.app/" target="_blank"
+                            class="inline-block mt-4 bg-transparent border border-accent text-accent px-6 py-2 rounded-full font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_15px_var(--color-accent)]">
+                            Visit Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Project 7 -->
+                <div class="cyber-project-card bg-dark/80 border border-white/5 rounded-2xl overflow-hidden relative
+                transition-all duration-500 hover:-translate-y-2 hover:border-accent
+                hover:shadow-[0_0_30px_rgba(16,185,129,0.2)]
+                group fade-in delay-200" data-category="porto">
+                    <div class="carousel-container relative overflow-hidden h-[250px] group" data-current-index="0">
+                        <!-- Image 1 -->
+                        <img src="assets/erick1.png" alt="erick1"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-100 z-10">
+
+                        <!-- Image 2 -->
+                        <img src="assets/erick2.png" alt="erick2"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Image 3 -->
+                        <img src="assets/erick3.png" alt="erick3"
+                            class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0 z-0">
+
+                        <!-- Prev Button -->
+                        <button
+                            class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[-10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+
+                        <!-- Next Button -->
+                        <button
+                            class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/80 text-white w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 z-30 translate-x-[10px] group-hover:translate-x-0 cursor-pointer">
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+
+                        <!-- Dots -->
+                        <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-2 z-30">
+                            <!-- Dots will be generated by JS -->
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-wrap mb-4">
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">PORTOFOLIO</span>
+                            <span
+                                class="text-[10px] font-bold tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded mr-2 mb-2 inline-block">RESPONSIVE</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold mb-3 text-white">Portofolio Modern</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                            A clean, modern digital portfolio designed to showcase your work and strengthen your
+                            personal or business brand. Built to make a strong first impression and highlight your
+                            creativity across all devices.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-gray-500 font-mono">
+                            <span>2026</span>
+                            <span>1 WEEKS</span>
+                        </div>
+                        <a href="https://erickesaputra.my.id/" target="_blank"
+                            class="inline-block mt-4 bg-transparent border border-accent text-accent px-6 py-2 rounded-full font-bold text-xs tracking-wider uppercase transition-all duration-300 hover:bg-accent hover:text-black hover:shadow-[0_0_15px_var(--color-accent)]">
+                            Visit Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- CTA Section -->
+    <section class="py-[100px] bg-transparent relative overflow-hidden">
+        <div class="container mx-auto px-6 max-w-6xl text-center relative z-10">
+            <h2 class="font-display text-[40px] font-bold mb-5 leading-[1.2] fade-in">
+                READY TO START YOUR <br>
+                <span class="text-transparent [-webkit-text-stroke:1px_theme(colors.accent)]">NEXT
+                    PROJECT?</span>
+            </h2>
+            <p class="text-gray-400 text-base max-w-[600px] mx-auto mb-10 fade-in delay-100">
+                Konsultasi GRATIS untuk project Anda. Mari wujudkan ide Anda.
+            </p>
+            <div class="mt-10 fade-in delay-200 flex justify-center gap-6">
+                <a href="index.html#contact"
+                    class="relative px-[50px] py-5 bg-transparent border border-accent text-accent font-display font-bold tracking-[4px] cursor-pointer overflow-hidden transition-all duration-300 inline-block hover:bg-accent hover:text-black hover:shadow-[0_0_40px_var(--color-accent)] group">
+                    <span class="relative z-10">START PROJECT</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker border-t border-white/5 relative z-10">
+        <div class="container mx-auto px-6 max-w-6xl py-6">
+            <div class="flex flex-col items-center justify-center text-center">
+                <img src="assets/Logo.png" alt="ERCODE DIGITAL"
+                    class="h-8 mb-3 opacity-80 hover:opacity-100 transition-opacity duration-300">
+                <p class="text-gray-500 text-[10px] tracking-wider uppercase">
+                    &copy; 2026 Ercode Digital. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top"
+        class="fixed bottom-[30px] right-[30px] bg-white text-black w-[50px] h-[50px] rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 z-[999] hover:bg-accent hover:shadow-[0_0_20px_var(--color-accent)] hover:-translate-y-1 [&.visible]:opacity-100 [&.visible]:visible shadow-lg">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
